@@ -16,12 +16,16 @@ function element(tag, text) {
 
 function thumbnail(item) {
   const {card, code} = item;
-  const url = card.image_url;
+  if (!card.image_url?.startsWith("https://assets.tcgdex.net/")) return null;
+  const [set, number] = code.split("-");
+  const url = /^(me|sv)[a-z0-9.]+$/.test(set) && /^[a-zA-Z0-9]+$/.test(number)
+    ? "https://assets.tcgdex.net/en/" + set.slice(0,2) + "/" + set + "/" + number
+    : card.image_url;
   const img = new Image();
   img.alt = item.title;
   img.referrerPolicy = "no-referrer";
   img.onerror = () => img.replaceWith(element("small","No art"));
-  img.src = url;
+  img.src = /\.(png|webp)$/.test(url) ? url : url + "/low.webp";
   return img;
 }
 

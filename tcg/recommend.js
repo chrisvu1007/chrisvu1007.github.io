@@ -105,7 +105,8 @@ function renderDeck(deck, data) {
     const figure=node("figure");
     const image=node("img"); image.src=representative.image_url; image.alt=representative.display_name;
     image.loading="lazy"; image.onerror=()=>{image.removeAttribute("src"); figure.classList.add("image-missing");};
-    figure.append(image,node("figcaption",representative.display_name+" · "+representative.copies+" copies in this list"));
+    figure.append(image,node("figcaption",representative.display_name+" · "+representative.copies+
+      " of "+representative.total_copies+" family lists"));
     heroes.append(figure);
   }
   card.append(heroes);
