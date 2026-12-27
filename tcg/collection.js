@@ -34,7 +34,7 @@ function preview() {
   match.replaceChildren();
   if (!data) {
     if (!search.value.trim()) return;
-    match.textContent = "No matching print. Search by name and choose the equivalent gameplay card.";
+    match.textContent = "This demo uses fictional cards. Clear the search to browse all sample prints.";
     return;
   }
   const {card} = data;
@@ -50,7 +50,7 @@ function normalize(s) {
 
 function filter() {
   const q = normalize(search.value);
-  if (!q) {
+  if (!q && !options.length) {
     choice.replaceChildren(new Option("Search for a card first",""));
     byId("add-card").querySelector("button").disabled = true;
     preview();
