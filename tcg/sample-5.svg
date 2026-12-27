@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 504" width="360" height="504">
+    <title>Circuit Owl | LAB 5</title>
+    <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#474098"/><stop offset="1" stop-color="#163046"/></linearGradient></defs>
+    <rect width="360" height="504" rx="20" fill="#f5ddb0"/>
+    <rect x="10" y="10" width="340" height="484" rx="14" fill="url(#sky)"/>
+    <g font-family="Arial,sans-serif" fill="#fff3d2" text-anchor="middle" font-weight="bold">
+    <text x="180" y="53" font-size="16" letter-spacing="4">VALUE LAB</text>
+    <circle cx="180" cy="222" r="132" fill="none" stroke="#ffedbd" stroke-width="2"/>
+    <circle cx="180" cy="222" r="121" fill="#ffffff" opacity=".13"/>
+    <path d="M35 101h27m-13 -14v28M297 339h27m-13 -14v28M36 335h20m-10 -10v20M305 99h20m-10 -10v20" stroke="#ffedbd" stroke-width="4"/>
+    <g transform="translate(180 222)" stroke="#132639" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path fill="#7672b9" d="M-82 -85L0 -52 82 -85 73 12Q48 83 0 92Q-48 83 -73 12Z"/>
+    <path fill="#ffda83" d="M-19 14H19L0 49Z"/>
+    <g fill="#80f9e3"><circle cx="-39" cy="-11" r="38"/><circle cx="39" cy="-11" r="38"/></g>
+    <g fill="#152c45"><circle cx="-36" cy="-10" r="18"/><circle cx="36" cy="-10" r="18"/></g>
+    <path stroke="white" d="M-43 -15h3M29 -15h3"/><path d="M-29 44V55L0 72 29 55V44"/></g>
+    <text x="180" y="414" font-size="32">Circuit Owl</text>
+    <text x="180" y="459" font-size="17" letter-spacing="2">LAB 5  /  SAMPLE</text></g></svg>

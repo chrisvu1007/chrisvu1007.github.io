@@ -30,18 +30,10 @@ async function spotlight() {
       const card = cards[(index + [-1,1,0][i]+cards.length)%cards.length];
       slot.replaceChildren();
       slot.dataset.id = card.id;
-      if (report.data_mode !== "live") return;
-      if (!art.has(card.id)) art.set(card.id, get("cards/"+card.id).then(r =>
-        r.data.printings.find(p=>p.image_url?.startsWith("https://assets.tcgdex.net/"))?.image_url
-      ).catch(()=>null));
-      art.get(card.id).then(url => {
-        if (!url || slot.dataset.id !== String(card.id)) return;
-        const img = new Image();
-        img.alt = "";
-        img.referrerPolicy = "no-referrer";
-        img.onload = () => { if (slot.dataset.id === String(card.id)) slot.replaceChildren(img); };
-        img.src = /\.(webp|png)$/.test(url) ? url : url+"/high.webp";
-      });
+      const img = new Image();
+      img.alt = card.display_name;
+      img.src = "sample-" + card.id + ".svg";
+      slot.replaceChildren(img);
     });
   }
   document.querySelector(".turn").hidden = cards.length < 2;

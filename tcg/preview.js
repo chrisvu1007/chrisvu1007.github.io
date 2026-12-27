@@ -144,7 +144,7 @@ async function show(button, card, filters) {
     const p = data.printings.find(p => p.id === card.printing_id) || data.printings[0];
     const image = element("div","Image unavailable","preview-art");
     const art = p?.image_url || data.printings.find(item => item.image_url)?.image_url;
-    if (data_mode === "live" && art?.startsWith("https://assets.tcgdex.net/")) {
+    if (data_mode === "fixture" && art === "sample-" + card.identity_id + ".svg") {
       const img = new Image();
       img.alt = p.name;
       img.referrerPolicy = "no-referrer";
@@ -152,7 +152,7 @@ async function show(button, card, filters) {
         image.replaceChildren(img);
         if (!p.image_url) image.append(element("small","Equivalent printing"));
       };
-      img.src = /\.(webp|png)$/.test(art) ? art : art + "/high.webp";
+      img.src = art;
     }
     const info = element("div"), s = data.stats, q = data.price;
     info.append(element("strong",button.textContent), element("div",[p?.set_name,p?.local_number,p?.rarity].filter(Boolean).join(" · ")),

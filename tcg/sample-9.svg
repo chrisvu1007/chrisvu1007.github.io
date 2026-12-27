@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 504" width="360" height="504">
+    <title>Quick Pass | LAB 9</title>
+    <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#176690"/><stop offset="1" stop-color="#163046"/></linearGradient></defs>
+    <rect width="360" height="504" rx="20" fill="#f5ddb0"/>
+    <rect x="10" y="10" width="340" height="484" rx="14" fill="url(#sky)"/>
+    <g font-family="Arial,sans-serif" fill="#fff3d2" text-anchor="middle" font-weight="bold">
+    <text x="180" y="53" font-size="16" letter-spacing="4">VALUE LAB</text>
+    <circle cx="180" cy="222" r="132" fill="none" stroke="#ffedbd" stroke-width="2"/>
+    <circle cx="180" cy="222" r="121" fill="#ffffff" opacity=".13"/>
+    <path d="M35 101h27m-13 -14v28M297 339h27m-13 -14v28M36 335h20m-10 -10v20M305 99h20m-10 -10v20" stroke="#ffedbd" stroke-width="4"/>
+    <g transform="translate(180 222)" stroke="#132639" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M-99 -48H-20M-110 -18H-40M-100 15H-64M-32 -38L68 -70 94 28 -6 60Z"/><path d="M20 -7L39 9 63 -36"/></g>
+    <text x="180" y="414" font-size="32">Quick Pass</text>
+    <text x="180" y="459" font-size="17" letter-spacing="2">LAB 9  /  SAMPLE</text></g></svg>
