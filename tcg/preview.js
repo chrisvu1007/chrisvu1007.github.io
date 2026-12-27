@@ -1,4 +1,5 @@
 import {demoFetch as fetch} from "./offline.js";
+import {history as calculateHistory} from "./history.js";
 const day = 86400000;
 const usd = n => "$" + Number(n).toFixed(2);
 const percent = n => n == null ? "—" : (100 * n).toFixed(1) + "%";
@@ -73,14 +74,7 @@ async function get(url, signal) {
 
 // Keep only the last observation of each UTC day for one comparable series.
 function graph(box, records, quote, end) {
-  const series = quote || records.find(p => ["normal","holo"].includes(p.variant));
-  const daily = new Map();
-  for (const p of records) {
-    if (!series || !["printing_id","variant","condition","price_type","origin"].every(k => p[k] === series[k])) continue;
-    const d = p.observed_at.slice(0,10);
-    if (!daily.has(d)) daily.set(d, Number(p.amount));
-  }
-  const points = [...daily].reverse();
+  const {series,points,changes} = calculateHistory(records,quote,end);
   box.replaceChildren(element("strong", "60-day price history · USD"));
   if (!points.length) return box.append(element("div", "No price observations in this period."));
   box.append(element("div", series.provider_card_id + " · " + series.variant));
@@ -97,13 +91,13 @@ function graph(box, records, quote, end) {
     ctx.fillText(usd(v), 0, y+4);
     ctx.fillRect(58,y,314,0.5);
   }
-  ctx.fillText(date(end-59*day).slice(5),58,83);
+  ctx.fillText(date(end-60*day).slice(5),58,83);
   ctx.fillText(date(end).slice(5),337,83);
   ctx.fillStyle = ctx.strokeStyle = "#12624f";
   ctx.lineWidth = 2;
   let last;
   for (const [d,v] of points) {
-    const t = Date.parse(d), x = 372 - (end-t)*314/(59*day);
+    const t = Date.parse(d), x = 372 - (end-t)*314/(60*day);
     const y = high === low ? 35 : 10 + 50*(high-v)/(high-low);
     if (last && t-last.t === day) {
       ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(x,y); ctx.stroke();
@@ -114,6 +108,10 @@ function graph(box, records, quote, end) {
   box.append(plot, element("div", points.length === 1
     ? "Only one day recorded (" + points[0][0] + "). No trend yet."
     : points.length + " days observed · " + usd(values[0]) + " → " + usd(values.at(-1))));
+  if (changes.length) {
+    box.append(element("div","As of " + points.at(-1)[0] + " · " +
+      changes.map(({days,percent}) => days+"d "+(percent>0?"+":"")+percent.toFixed(1)+"%").join(" · ")));
+  }
 }
 
 async function show(button, card, filters) {
@@ -139,7 +137,7 @@ async function show(button, card, filters) {
   }
   const history = element("div","Loading price history…","preview-chart");
   try {
-    const {data, data_mode} = await get(url + "?" + params, signal);
+    const {data, data_mode, filters:applied} = await get(url + "?" + params, signal);
     if (signal.aborted) return;
     const p = data.printings.find(p => p.id === card.printing_id) || data.printings[0];
     const image = element("div","Image unavailable","preview-art");
@@ -165,9 +163,10 @@ async function show(button, card, filters) {
       element("div",percent(s.match_win_rate) + " match win rate"));
     panel.replaceChildren(image,info,history);
     position();
+    filters = applied || filters;
     if (filters.price_provider === "none") { history.textContent = "Pricing disabled."; return; }
     const end = Date.parse(filters.price_as_of.slice(0,10));
-    params.set("start",date(end-59*day));
+    params.set("start",date(end-60*day));
     params.set("end",date(end+day));
     params.set("limit",100);
     if (q || p) params.set("printing",q?.printing_id ?? p.id);
