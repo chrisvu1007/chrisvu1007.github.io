@@ -1,4 +1,11 @@
-const cards = JSON.parse(document.querySelector("#fixture").textContent);
+import snapshot from "./tcg/snapshot.js";
+const cards = snapshot["collection/cards"].cards.flatMap(card=>{
+  const {price,stats} = snapshot["cards/"+card.id].data;
+  if (!price || card.category==="energy") return [];
+  const usage = Number(stats.usage_rate);
+  return [{...card, printing:card.code, price:Number(price.amount), usage,
+    value:100*usage/Math.max(.10,Number(price.amount))}];
+});
 const metric = document.querySelector("#metric");
 const type = document.querySelector("#type");
 const bars = document.querySelector("#bars");
@@ -14,13 +21,13 @@ function render() {
   selected.sort((a, b) => b[key] - a[key] || a.name.localeCompare(b.name) || a.printing.localeCompare(b.printing));
   const maximum = key === "usage" ? 1 : selected[0][key];
   const fragment = document.createDocumentFragment();
-  for (const card of selected) {
+  for (const card of selected.slice(0,10)) {
     const row = document.createElement("li");
     row.className = "row";
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = card.name;
-    if (card.name === "Prism Courier") {
+    if (selected.some(c=>c!==card && c.name===card.name)) {
       const printing = document.createElement("small");
       printing.textContent = card.printing;
       name.append(printing);
@@ -39,7 +46,7 @@ function render() {
     fragment.append(row);
   }
   bars.replaceChildren(fragment);
-  document.querySelector("#summary").textContent = selected.length + " cards ranked by " + metrics[key].label + ", highest first.";
+  document.querySelector("#summary").textContent = "Top 10 of " + selected.length + " cards ranked by " + metrics[key].label + ", highest first.";
 }
 
 metric.addEventListener("change", render);

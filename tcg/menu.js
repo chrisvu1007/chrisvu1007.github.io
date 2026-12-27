@@ -9,7 +9,7 @@ async function spotlight() {
   let report = await get("rankings/usage?important_only=true&limit=50&price_provider=none");
   if (!report.data.length) {
     report = await get("rankings/usage?limit=50&price_provider=none");
-    el("scope").textContent = report.data_mode === "fixture" ? "Synthetic demo" : "Tournament spotlight";
+    el("scope").textContent = report.data_mode === "fixture" ? "Snapshot" : "Tournament spotlight";
   }
   try {
     const data = JSON.parse(localStorage.getItem("tcg-owned-v1-" + report.data_mode) || "{}");
@@ -32,7 +32,7 @@ async function spotlight() {
       slot.dataset.id = card.id;
       if (report.data_mode !== "live") return;
       if (!art.has(card.id)) art.set(card.id, get("cards/"+card.id).then(r =>
-        r.data.printings.find(p=>p.image_url?.startsWith("https://assets.tcgdex.net/"))?.image_url
+        r.data.printings.find(p=>p.image_url?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/))?.image_url
       ).catch(()=>null));
       art.get(card.id).then(url => {
         if (!url || slot.dataset.id !== String(card.id)) return;

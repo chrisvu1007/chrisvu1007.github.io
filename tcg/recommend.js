@@ -241,7 +241,7 @@ async function load(note = "", limit = fields.family.value && fields.split_varia
     fields.min_support.placeholder = filters.min_support;
     if (!filters.important_only) fields.min_support.dataset.default = filters.min_support;
     badge.dataset.mode = data_mode;
-    badge.textContent = data_mode === "fixture" ? "Synthetic demo · Standard" : "Private data · Standard";
+    badge.textContent = data_mode === "fixture" ? "Snapshot · Standard" : "Public snapshot · Standard";
     summary.textContent = filters.start + " to " + filters.end + " (exclusive UTC) · " +
       data.priced_lists + " of " + data.matching_lists + " matching lists with complete purchase estimates · " +
       data.picks.length + " of " + data.eligible_archetypes + (data.split_variants ? " variants shown" : " families shown");

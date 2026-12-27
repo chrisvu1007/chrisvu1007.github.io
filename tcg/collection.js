@@ -1,3 +1,5 @@
+import {cardName} from "./preview.js";
+import snapshot from "./snapshot.js";
 import {demoFetch as fetch} from "./offline.js";
 const byId = id => document.getElementById(id);
 const search = byId("card-query"), choice = byId("card-choice"), qty = byId("card-qty");
@@ -16,9 +18,9 @@ function element(tag, text) {
 
 function thumbnail(item) {
   const {card, code} = item;
-  if (!card.image_url?.startsWith("https://assets.tcgdex.net/")) return null;
+  if (!card.image_url?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/)) return null;
   const [set, number] = code.split("-");
-  const url = /^(me|sv)[a-z0-9.]+$/.test(set) && /^[a-zA-Z0-9]+$/.test(number)
+  const url = card.image_url.endsWith(".png") ? card.image_url : /^(me|sv)[a-z0-9.]+$/.test(set) && /^[a-zA-Z0-9]+$/.test(number)
     ? "https://assets.tcgdex.net/en/" + set.slice(0,2) + "/" + set + "/" + number
     : card.image_url;
   const img = new Image();
@@ -40,6 +42,8 @@ function preview() {
   const {card} = data;
   const art = thumbnail(data);
   if (art) match.append(art);
+  match.append(cardName("Card history", {identity_id:card.id,quantity:1},
+    snapshot.recommendations.filters));
   const other = card.prints.filter(p => p.code !== data.code).map(p => p.label);
   match.append(element("span", data.title + (other.length ? " · Also counts as " + other.join(", ") : "")));
 }

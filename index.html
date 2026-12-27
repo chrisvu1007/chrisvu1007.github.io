@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Christopher Vu's data science projects, from Pokémon tournament deck analytics to generative models and esports prediction.">
   <title>Christopher Vu · Data projects</title>
   <link rel="stylesheet" href="style.css">
-  <script src="explorer.js" defer></script>
+  <script src="explorer.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#value-lab">Skip to the demo</a>
@@ -18,28 +18,24 @@
     <section class="feature" aria-labelledby="feature-title">
       <div class="intro"><div class="kicker"><span></span> Featured project</div>
         <h1 id="feature-title">Pokémon TCG<br><em>Value Lab</em></h1>
-        <p>Which cards show up in tournament decks, and what does a dollar buy? Explore deck usage alongside reference prices in a synthetic tournament season.</p>
+        <p>Which cards show up in tournament decks, and what does a dollar buy? Explore 1,785 tournament decks and check recorded prices for the cards you need.</p>
         <a class="button" href="./tcg/">Open the main menu</a>
         <a href="#value-lab">Explore the rankings</a>
       </div>
-      <figure class="specimen" aria-label="Signal Beacon appears in all 12 synthetic decks at a reference price of eight cents.">
-        <div class="card"><div class="card-meta"><span>Trainer</span><span>LAB / 006</span></div>
-          <strong>Signal Beacon</strong>
-          <div class="signal" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <div class="card-stats"><div><small>Deck usage</small><b>100%</b></div><div><small>Price</small><b>$0.08</b></div></div>
-        </div><figcaption>Synthetic card specimen</figcaption>
+      <figure class="specimen">
+        <a href="./tcg/explorer.html"><img style="width:min(235px,65vw);border-radius:12px;transform:rotate(6deg)" src="https://assets.tcgdex.net/en/me/me02.5/142/high.webp" alt="Fezandipiti ex"></a>
+        <figcaption>Fezandipiti ex · 1,192 of 1,785 decks</figcaption>
       </figure>
     </section>
     <section id="value-lab" aria-labelledby="explorer-heading">
-      <div class="kicker dark"><span></span> Interactive demo</div>
-      <div class="section-title"><h2 id="explorer-heading">Card explorer</h2><p>3 synthetic events · 12 valid decks · February 2025</p></div>
+      <div class="kicker dark"><span></span> December 27, 2026 snapshot</div>
+      <div class="section-title"><h2 id="explorer-heading">Card explorer</h2><a href="./tcg/explorer.html">All cards and price history →</a></div>
       <div class="explorer">
-        <div class="controls"><label>Rank by <select id="metric"><option value="value">Value score</option><option value="usage">Deck usage</option><option value="price">Reference price</option></select></label>
+        <div class="controls"><label>Rank by <select id="metric"><option value="usage">Deck usage</option><option value="value">Value score</option><option value="price">Reference price</option></select></label>
           <label>Card type <select id="type"><option value="all">All cards</option><option value="pokemon">Pokémon</option><option value="trainer">Trainer</option></select></label></div>
         <p class="summary" id="summary" role="status"></p>
         <ol id="bars" aria-label="Ranked cards"></ol>
-        <noscript><p>Signal Beacon appears in all 12 decks at $0.08. Enable JavaScript to compare the 13 ranked card identities.</p></noscript>
-        <details><summary>How the ranking works</summary><p>The Python pipeline validates 60-card lists and resolves printings to gameplay identities in PostgreSQL. FastAPI calculates usage as the share of eligible decks containing a card. Value score divides usage in percentage points by the reference price in USD, with a $0.10 floor. Signal Beacon scores 1,000 because it appears in all 12 decks.</p><p>This snapshot includes cards in at least two decks with an eligible price and excludes Basic Energy. The two Prism Courier entries represent distinct gameplay identities. All cards, prices, and events shown here are synthetic.</p></details>
+        <details><summary>How the ranking works</summary><p>Deck usage is the share of valid decks containing the card. Value divides usage in percentage points by USD price with a $0.10 floor. Rankings use priced Pokémon and Trainers from Limitless tournaments with TCGdex market observations.</p></details>
       </div>
     </section>
     <section id="projects" aria-labelledby="project-heading">
@@ -55,5 +51,4 @@
     </section>
   </main>
   <footer><strong>Christopher Vu</strong><a href="https://github.com/chrisvu1007">GitHub profile</a></footer>
-  <script id="fixture" type="application/json">[{"name":"Signal Beacon","printing":"f01-006","category":"trainer","value":1000,"usage":1,"price":0.08},{"name":"Supply Cache","printing":"f01-007","category":"trainer","value":312.5,"usage":1,"price":0.32},{"name":"Switch Line","printing":"f01-010","category":"trainer","value":208.33333333333334,"usage":1,"price":0.48},{"name":"Quick Pass","printing":"f01-009","category":"trainer","value":153.84615384615384,"usage":1,"price":0.65},{"name":"Prism Courier","printing":"f02-007","category":"pokemon","value":133.33333333333334,"usage":0.66666666666666663,"price":0.5},{"name":"Signal Boost","printing":"f01-013","category":"trainer","value":105.26315789473684,"usage":1,"price":0.95},{"name":"Field Survey","printing":"f01-008","category":"trainer","value":83.333333333333329,"usage":1,"price":1.2},{"name":"Route Map","printing":"f01-011","category":"trainer","value":57.142857142857146,"usage":1,"price":1.75},{"name":"Circuit Owl","printing":"f01-005","category":"pokemon","value":45.454545454545453,"usage":0.5,"price":1.1},{"name":"Tool Bench","printing":"f01-012","category":"trainer","value":40,"usage":1,"price":2.5},{"name":"Ember Fox","printing":"f01-004","category":"pokemon","value":34.482758620689658,"usage":0.5,"price":1.45},{"name":"Granite Drake","printing":"f01-003","category":"pokemon","value":30.76923076923077,"usage":1,"price":3.25},{"name":"Prism Courier","printing":"f01-002","category":"pokemon","value":13.888888888888889,"usage":0.33333333333333331,"price":2.4}]</script>
 </body></html>

@@ -144,7 +144,7 @@ async function show(button, card, filters) {
     const p = data.printings.find(p => p.id === card.printing_id) || data.printings[0];
     const image = element("div","Image unavailable","preview-art");
     const art = p?.image_url || data.printings.find(item => item.image_url)?.image_url;
-    if (data_mode === "live" && art?.startsWith("https://assets.tcgdex.net/")) {
+    if (data_mode === "live" && art?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/)) {
       const img = new Image();
       img.alt = p.name;
       img.referrerPolicy = "no-referrer";
