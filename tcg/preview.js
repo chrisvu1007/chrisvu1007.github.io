@@ -1,4 +1,3 @@
-import {demoFetch as fetch} from "./offline.js";
 import {history as calculateHistory} from "./history.js";
 const day = 86400000;
 const usd = n => "$" + Number(n).toFixed(2);
@@ -130,7 +129,7 @@ async function show(button, card, filters) {
     panel.lastChild.textContent = "Unmapped card · image, stats and price unavailable.";
     return;
   }
-  const url = "/api/v1/cards/" + card.identity_id;
+  const url = "https://3-13-41-40.sslip.io/api/v1/cards/" + card.identity_id;
   const params = new URLSearchParams();
   for (const k of ["start","end","format","family","archetype","min_event_players","important_only","price_as_of","price_provider"]) {
     if (filters[k] != null) params.set(k,filters[k]);
@@ -141,14 +140,15 @@ async function show(button, card, filters) {
     if (signal.aborted) return;
     const p = data.printings.find(p => p.id === card.printing_id) || data.printings[0];
     const image = element("div","Image unavailable","preview-art");
-    const art = p?.image_url || data.printings.find(item => item.image_url)?.image_url;
-    if (data_mode === "live" && art?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/)) {
+    const promo = promoScan(p?.provider_card_id);
+    const art = promo || p?.image_url || data.printings.find(item => item.image_url)?.image_url;
+    if (data_mode === "live" && (promo || art?.startsWith("https://assets.tcgdex.net/"))) {
       const img = new Image();
       img.alt = p.name;
       img.referrerPolicy = "no-referrer";
       img.onload = () => {
         image.replaceChildren(img);
-        if (!p.image_url) image.append(element("small","Equivalent printing"));
+        if (!p.image_url && !promo) image.append(element("small","Equivalent printing"));
       };
       img.src = /\.(webp|png)$/.test(art) ? art : art + "/high.webp";
     }
@@ -185,6 +185,11 @@ async function show(button, card, filters) {
     if (!signal.aborted) (history.isConnected ? history : panel.lastChild).textContent =
       history.isConnected ? "Price history unavailable." : "Card details unavailable.";
   }
+}
+
+export function promoScan(code) {
+  if (!["mep-046","mep-052","mep-086"].includes(code)) return null;
+  return "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_"+code.slice(4)+"_R_EN.png";
 }
 
 export function cardName(name, card, filters) {

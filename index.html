@@ -18,24 +18,24 @@
     <section class="feature" aria-labelledby="feature-title">
       <div class="intro"><div class="kicker"><span></span> Featured project</div>
         <h1 id="feature-title">Pokémon TCG<br><em>Value Lab</em></h1>
-        <p>Which cards show up in tournament decks, and what does a dollar buy? Explore 1,785 tournament decks and check recorded prices for the cards you need.</p>
+        <p>Which cards show up in tournament decks, and what does a dollar buy? Compare tournament decks and check recorded prices for the cards you need.</p>
         <a class="button" href="./tcg/">Open the main menu</a>
         <a href="#value-lab">Explore the rankings</a>
       </div>
       <figure class="specimen">
         <a href="./tcg/explorer.html"><img style="width:min(235px,65vw);border-radius:12px;transform:rotate(6deg)" src="https://assets.tcgdex.net/en/me/me02.5/142/high.webp" alt="Fezandipiti ex"></a>
-        <figcaption>Fezandipiti ex · 1,192 of 1,785 decks</figcaption>
+        <figcaption>Fezandipiti ex</figcaption>
       </figure>
     </section>
     <section id="value-lab" aria-labelledby="explorer-heading">
-      <div class="kicker dark"><span></span> December 27, 2026 snapshot</div>
+      <div class="kicker dark"><span></span> Standard tournaments</div>
       <div class="section-title"><h2 id="explorer-heading">Card explorer</h2><a href="./tcg/explorer.html">All cards and price history →</a></div>
       <div class="explorer">
         <div class="controls"><label>Rank by <select id="metric"><option value="usage">Deck usage</option><option value="value">Value score</option><option value="price">Reference price</option></select></label>
           <label>Card type <select id="type"><option value="all">All cards</option><option value="pokemon">Pokémon</option><option value="trainer">Trainer</option></select></label></div>
         <p class="summary" id="summary" role="status"></p>
         <ol id="bars" aria-label="Ranked cards"></ol>
-        <details><summary>How the ranking works</summary><p>Deck usage is the share of valid decks containing the card. Value divides usage in percentage points by USD price with a $0.10 floor. Rankings use priced Pokémon and Trainers from Limitless tournaments with TCGdex market observations.</p></details>
+        <details><summary>How the ranking works</summary><p>Deck usage is the share of valid decks containing the card. Value divides usage in percentage points by USD price with a $0.10 floor. This preview compares the 100 most used cards with eligible TCGdex prices in Limitless tournament decks. Open the full explorer for the complete rankings.</p></details>
       </div>
     </section>
     <section id="projects" aria-labelledby="project-heading">

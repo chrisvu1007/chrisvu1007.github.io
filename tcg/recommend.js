@@ -1,4 +1,3 @@
-import {demoFetch as fetch} from "./offline.js";
 import {cardName} from "./preview.js";
 import {initCollection, inventory} from "./collection.js";
 const form = document.querySelector("#search");
@@ -14,7 +13,7 @@ updateBudget();
 const summary = document.querySelector("#summary");
 const picks = document.querySelector("#picks");
 const badge = document.querySelector("#dataset");
-const api = "/api/v1/recommendations";
+const api = "https://3-13-41-40.sslip.io/api/v1/recommendations";
 const money = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
 const percent = value => (100 * Number(value)).toFixed(1) + "%";
 const groups = {pokemon:"Pokémon", trainer:"Trainer", energy:"Energy"};
@@ -241,7 +240,7 @@ async function load(note = "", limit = fields.family.value && fields.split_varia
     fields.min_support.placeholder = filters.min_support;
     if (!filters.important_only) fields.min_support.dataset.default = filters.min_support;
     badge.dataset.mode = data_mode;
-    badge.textContent = data_mode === "fixture" ? "Snapshot · Standard" : "Public snapshot · Standard";
+    badge.textContent = data_mode === "fixture" ? "Snapshot · Standard" : "Tournament data · Standard";
     summary.textContent = filters.start + " to " + filters.end + " (exclusive UTC) · " +
       data.priced_lists + " of " + data.matching_lists + " matching lists with complete purchase estimates · " +
       data.picks.length + " of " + data.eligible_archetypes + (data.split_variants ? " variants shown" : " families shown");

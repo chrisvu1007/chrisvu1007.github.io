@@ -1,7 +1,6 @@
-import {demoFetch as fetch} from "./offline.js";
 const el = id => document.getElementById(id);
 async function get(path) {
-  const response = await fetch("/api/v1/" + path);
+  const response = await fetch("https://3-13-41-40.sslip.io/api/v1/" + path);
   if (!response.ok) throw Error();
   return response.json();
 }
@@ -32,7 +31,7 @@ async function spotlight() {
       slot.dataset.id = card.id;
       if (report.data_mode !== "live") return;
       if (!art.has(card.id)) art.set(card.id, get("cards/"+card.id).then(r =>
-        r.data.printings.find(p=>p.image_url?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/))?.image_url
+        r.data.printings.find(p=>p.image_url?.startsWith("https://assets.tcgdex.net/"))?.image_url
       ).catch(()=>null));
       art.get(card.id).then(url => {
         if (!url || slot.dataset.id !== String(card.id)) return;

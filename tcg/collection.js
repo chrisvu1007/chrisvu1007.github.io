@@ -1,5 +1,4 @@
-import {demoFetch as fetch} from "./offline.js";
-import {cardName} from "./preview.js";
+import {cardName,promoScan} from "./preview.js";
 const byId = id => document.getElementById(id);
 const search = byId("card-query"), choice = byId("card-choice"), qty = byId("card-qty");
 const enabled = byId("use-owned"), note = byId("save-note");
@@ -17,11 +16,12 @@ function element(tag, text) {
 
 function thumbnail(item) {
   const {card, code} = item;
-  if (!card.image_url?.match(/^https:\/\/(assets\.tcgdex\.net\/|limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\/MEP\/)/)) return null;
+  const promo = promoScan(code);
+  if (!promo && !card.image_url?.startsWith("https://assets.tcgdex.net/")) return null;
   const [set, number] = code.split("-");
-  const url = card.image_url.endsWith(".png") ? card.image_url : /^(me|sv)[a-z0-9.]+$/.test(set) && /^[a-zA-Z0-9]+$/.test(number)
+  const url = promo || (/^(me|sv)[a-z0-9.]+$/.test(set) && /^[a-zA-Z0-9]+$/.test(number)
     ? "https://assets.tcgdex.net/en/" + set.slice(0,2) + "/" + set + "/" + number
-    : card.image_url;
+    : card.image_url);
   const img = new Image();
   img.alt = item.title;
   img.referrerPolicy = "no-referrer";
@@ -128,7 +128,7 @@ export async function initCollection(onChange) {
   const form = byId("add-card");
   if (form) form.onsubmit = e => e.preventDefault();
   try {
-    const response = await fetch("/api/v1/collection/cards");
+    const response = await fetch("https://3-13-41-40.sslip.io/api/v1/collection/cards");
     if (!response.ok) throw Error();
     const {cards,mode,quotes:prices} = await response.json();
     quotes = prices || {};

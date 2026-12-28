@@ -15,7 +15,7 @@
     <section class="intro"><div>
       <span class="mode" id="dataset">Standard · Loading</span>
       <h1>Find a deck</h1>
-      <p>Compare selected tournament lists by placement and the cost of cards you still need.</p>
+      <p>Compare tournament decks by placement and the cost of cards you still need.</p>
     </div></section>
     <section class="inline-owned" id="collection">
       <label><input type="checkbox" id="use-owned" checked> Use my collection <span id="owned-count"></span></label>
@@ -29,12 +29,12 @@
         <input id="budget" name="budget" type="range" min="0" max="251" step="1" value="251">
       </label>
       <label>Deck family<select name="family"><option value="">All families</option></select></label>
-      <label hidden>Variant<select name="archetype"><option value="">All variants</option></select></label>
+      <label>Variant<select name="archetype"><option value="">All variants</option></select></label>
       <label>Contains Pokémon<select name="pokemon"><option value="">Any Pokémon</option></select></label>
       <label>Min. entries per family<input type="number" name="min_support" min="1" max="100000" placeholder="Default"></label>
-      <label hidden>Show<select name="split_variants"><option value="false">One list per family</option><option value="true">One list per variant</option></select></label>
-      <label hidden>Prioritize rotation safety?<select name="rotation"><option value="false">No</option><option value="true">Yes</option></select></label>
-      <label class="major" hidden><input type="checkbox" name="important_only" value="true">
+      <label>Show<select name="split_variants"><option value="false">One list per family</option><option value="true">One list per variant</option></select></label>
+      <label>Prioritize rotation safety?<select name="rotation"><option value="false">No</option><option value="true">Yes</option></select></label>
+      <label class="major"><input type="checkbox" name="important_only" value="true">
         <span>Important tournaments only <small>Masters · Standard · 256+ players · 180 days</small></span>
       </label>
       <button type="submit" class="primary">Find decks</button>
